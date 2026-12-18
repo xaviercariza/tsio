@@ -2,6 +2,7 @@ packages:
   - "apps/*"
   - "packages/*"
 overrides:
+  cross-spawn@^7: 7.1.1
   esbuild: 0.28.1
   "nextra-theme-docs>zod": 4.1.12
   postcss: 8.5.15
