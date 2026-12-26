@@ -4,8 +4,30 @@ packages:
 overrides:
   cross-spawn@^7: 7.1.1
   esbuild: 0.28.1
-  "nextra-theme-docs>zod": 4.1.12
-  postcss: 8.5.15
+  postcss: 8.5.23
+  vite@^8: 8.1.7
+  socket.io>engine.io: 6.6.13
+  mermaid>es-toolkit: 1.53.1
+  hast-util-from-html@^2: 2.1.0
+  hast-util-raw@^9: 9.2.2
+  parse5@^8: 8.1.1
+  ws@^8: 8.23.4
+  socket.io-parser@^4: 4.2.7
+  express>proxy-addr: 2.0.8
+  nanoid@^3: 3.3.18
+  source-map-js@^1: 1.2.2
+  baseline-browser-mapping@^2: 2.11.0
+  js-yaml@^3: 3.15.2
+  js-yaml@^4: 4.3.2
+  brace-expansion@^5: 5.0.12
+  body-parser@^2: 2.4.0
+  qs@^6: 6.16.1
+  '@xmldom/xmldom@^0.9': 0.9.12
+  dompurify@^3: 3.5.0
+  mermaid@^11: 11.16.1
+  semver@^7: 7.8.6
+  vitest@^4: 4.1.12
+  zod@^4: 4.6.6
 allowBuilds:
   bcrypt: true
   esbuild: true
@@ -19,3 +41,7 @@ minimumReleaseAgeExclude:
   - '@vitest/spy@4.1.9'
   - '@vitest/utils@4.1.9'
   - vitest@4.1.9
+patchedDependencies:
+  # Nextra removes children before validating the remaining layout props.
+  # Zod 4.6 requires the omitted key to be removed from that schema as well.
+  nextra-theme-docs@4.6.1: patches/nextra-theme-docs@4.6.1.patch
